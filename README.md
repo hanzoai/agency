@@ -1,5 +1,7 @@
 # Hanzo Agency
 
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/agency&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/agency&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/agency&ref=main&action=deploy)
+
 ## Project info
 
 AI-Powered Solutions - The human edge for AI. We build tomorrow's solutions with today's teams.

@@ -3,15 +3,13 @@ import { Link } from 'react-router-dom';
 import { HanzoLogo } from '@hanzo/logo';
 
 /**
- * The site wordmark: the canonical Hanzo mark and the product name, top left.
- *
- * Uses HanzoLogo from @hanzo/logo, inheriting currentColor so it adapts to the theme.
- * The name is two words with two weights — "Hanzo" carries the brand, "Agency"
- * names this surface — which is how hanzo.ai spells "Hanzo AI".
+ * The site wordmark: canonical lowercase bold "hanzo" matching hanzo.ai and
+ * hanzo.ai/pay top-left masthead (28px, 700 weight, -0.04em tracking), with a
+ * subtle "agency" surface label beside it.
  */
 export function Wordmark({
   to = '/',
-  size = 26,
+  size = 28,
   showMark = false,
   onContextMenu,
 }: {
@@ -23,30 +21,47 @@ export function Wordmark({
   return (
     <Link
       to={to}
-      aria-label="Hanzo Agency — home"
+      aria-label="hanzo agency — home"
+      data-slot="home"
       onContextMenu={onContextMenu}
       style={{
         display: 'inline-flex',
-        alignItems: 'center',
-        gap: size * 0.38,
+        alignItems: 'baseline',
+        gap: Math.round(size * 0.28),
         textDecoration: 'none',
         color: 'inherit',
         flexShrink: 0,
       }}
     >
       {showMark && (
-        <HanzoLogo size={size} className="[&>svg]:w-full [&>svg]:h-full flex-shrink-0" />
+        <HanzoLogo size={size} className="[&>svg]:w-full [&>svg]:h-full flex-shrink-0 self-center" />
       )}
       <span
+        data-slot="wordmark"
+        data-size={size}
         style={{
-          fontSize: size * 0.73,
-          letterSpacing: '-0.02em',
-          whiteSpace: 'nowrap',
+          display: 'inline-block',
+          fontSize: size,
+          fontWeight: 700,
+          letterSpacing: '-0.04em',
           lineHeight: 1,
+          transform: 'translateY(-0.08em)',
+          whiteSpace: 'nowrap',
         }}
       >
-        <span style={{ fontWeight: 650 }}>Hanzo</span>
-        <span style={{ fontWeight: 400, opacity: 0.72, marginLeft: '0.34em' }}>Agency</span>
+        hanzo
+      </span>
+      <span
+        style={{
+          fontSize: Math.round(size * 0.56),
+          fontWeight: 400,
+          letterSpacing: '-0.01em',
+          opacity: 0.62,
+          lineHeight: 1,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        agency
       </span>
     </Link>
   );

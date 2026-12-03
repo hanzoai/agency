@@ -1,44 +1,94 @@
-// What hanzo.agency sells, in one file.
+// One table for what Hanzo Agency sells.
 //
 // Every surface that shows a plan or a price reads it from here: /pricing, the
-// pricing section on the home page, /services, the FAQ, the chat widget, the
-// checkout return page and /white-label.
+// home page, /services, /faq, /payment, the checkout return page and /white-label.
 //
-// Each plan names the commerce plan the checkout charges (`slug`, a row of
-// GET api.hanzo.ai/v1/billing/plans). The price and features here are that
-// row's, so the card a buyer clicks and the cart hanzo.ai/pay opens agree:
+// Each plan names the live commerce plan the checkout charges (`slug`, a row of
+// GET api.hanzo.ai/v1/billing/plans). The price and features match that row so
+// the card a buyer clicks and hanzo.ai/pay/confirm/card agree:
 //
-//   agency   -> advisory      $4,999 / month
-//   forward  -> dedicated     $9,999 / month
-//   pod      -> pod          $24,999 / month
-//   white    -> white-label     $999 / month  (sold only on /white-label)
-//
-// `id` is this site's own name for a plan, used in its URLs. The commerce slug
-// `agency` is a different, private plan; never send an id to the checkout.
+//   agency-starter -> agency-starter   $995 / month
+//   agency-build   -> agency-build   $1,495 / month
+//   agency         -> advisory       $4,999 / month
+//   forward        -> dedicated      $9,999 / month
+//   pod            -> pod           $24,999 / month
+//   white-label    -> white-label      $999 / month
 
 export interface Plan {
+  /** This site's id, carried in /payment?plan=<id> and /pricing links. */
   id: string;
-  /** The commerce plan the checkout charges. */
+  /** The commerce plan slug, carried in hanzo.ai/pay/confirm/card?plan=<slug>. */
   slug: string;
   name: string;
   description: string;
-  /** USD per month, whole units: the commerce row's price. */
+  /** Whole US dollars per month. */
   priceMonthly: number;
-  features: string[];
-  /** Commitment, in the words we say it to a customer. */
   terms: string;
+  badge?: string;
+  popular?: boolean;
+  features: string[];
 }
+
+export const whiteLabel: Plan = {
+  id: 'white-label',
+  slug: 'white-label',
+  name: 'White-label',
+  description: 'Your own AI agency, under your brand, on your domain.',
+  priceMonthly: 999,
+  terms: 'Monthly, paid up front by card',
+  features: [
+    'Your own agency site on your domain',
+    'Your name, logo, colors and theme',
+    'Resell to your own clients at your own prices',
+    'Your clients see your brand, only yours',
+    'Set up for you by the Hanzo team',
+  ],
+};
 
 export const plans: Plan[] = [
   {
+    id: 'agency-starter',
+    slug: 'agency-starter',
+    name: 'Agency Starter',
+    description: 'One managed AI workflow or automation, built and maintained by Hanzo.',
+    priceMonthly: 995,
+    terms: 'Monthly',
+    features: [
+      '1 managed AI workflow or automation',
+      'Bounded scope with production deployment',
+      'Work directly in your existing tools and repositories',
+      'Full source code and IP ownership',
+      'Ongoing monitoring and maintenance',
+      'Hanzo AI Cloud included',
+    ],
+  },
+  {
+    id: 'agency-build',
+    slug: 'agency-build',
+    name: 'Have Hanzo Build It',
+    description: 'Active build priority and ongoing delivery for your AI product, site, or workflow.',
+    priceMonthly: 1495,
+    terms: 'Monthly',
+    badge: 'Popular',
+    popular: true,
+    features: [
+      'Have Hanzo build your AI product, site, or workflow',
+      'Active build priority and ongoing delivery',
+      'Weekly shipping milestones in your repositories',
+      'Full source code and IP ownership',
+      'Production deployment and monitoring',
+      'Hanzo AI Cloud included',
+    ],
+  },
+  {
     id: 'agency',
     slug: 'advisory',
-    name: 'Agency',
+    name: 'Agency Pro',
     description: 'Send us the work. We ship it.',
     priceMonthly: 4999,
     terms: 'Monthly',
     features: [
-      'Access to Hanzo\'s full agency',
+      'Access to Hanzo’s full agency',
       'AI, engineering, product, design and growth',
       'One active workstream at a time',
       'Unlimited requests and revisions',
@@ -56,7 +106,7 @@ export const plans: Plan[] = [
     priceMonthly: 9999,
     terms: 'Monthly',
     features: [
-      'Everything in Agency, plus:',
+      'Everything in Agency Pro, plus:',
       'Named forward-deployed lead',
       'Embedded in Slack, GitHub, Linear, Jira and your existing workflow',
       'Multiple active priorities',
@@ -65,7 +115,6 @@ export const plans: Plan[] = [
       'Production implementation and deployment',
       'Priority execution',
       'White-label delivery',
-      'Work directly with your customers under your brand',
       'Hanzo specialists pulled in as required',
     ],
   },
@@ -85,44 +134,30 @@ export const plans: Plan[] = [
       'Product and roadmap ownership',
       'Client-facing and fully white-label operation',
       'Faster turnaround and priority capacity',
-      'Production support',
-      'Custom AI systems and infrastructure',
-      'Multi-product and multi-brand support',
+      'Production support & custom AI systems',
     ],
   },
+  whiteLabel,
 ];
 
-/**
- * The partner plan: your own branded agency, resold to your clients. Paid by
- * card, monthly, up front. It is sold on /white-label only, so it is not in
- * `plans` and no pricing grid draws it.
- */
-export const whiteLabel: Plan = {
-  id: 'white-label',
-  slug: 'white-label',
-  name: 'White-label',
-  description: 'Your own AI agency, under your brand, on your domain.',
-  priceMonthly: 999,
-  terms: 'Monthly, paid up front by card',
-  features: [
-    'Your own agency site on your domain',
-    'Your name, logo, colors and theme',
-    'Resell to your own clients at your own prices',
-    'Your clients see your brand, only yours',
-    'Set up for you by the Hanzo team',
-  ],
+/** The line under the homepage and pricing headlines. */
+export const ladder =
+  'Agency Starter from $995/mo. Have Hanzo Build It from $1,495/mo. Agency Pro $4,999. Forward Deployed $9,999. Embedded Pod $24,999.';
+
+const aliases: Record<string, string> = {
+  starter: 'agency-starter',
+  build: 'agency-build',
+  pro: 'advisory',
 };
 
-/** The line under the homepage headline. */
-export const ladder =
-  'Agency from $4,999. Forward Deployed from $9,999. Embedded teams from $24,999.';
-
 /**
- * A plan by this site's id or by its commerce slug, or undefined. The checkout
- * returns with the slug; this site's own links carry the id.
+ * A plan by this site's id, commerce slug, or alias, or undefined.
  */
-export const planById = (id: string | null | undefined): Plan | undefined =>
-  [...plans, whiteLabel].find((p) => p.id === id || p.slug === id);
+export const planById = (id: string | null | undefined): Plan | undefined => {
+  if (!id) return undefined;
+  const key = aliases[id] ?? id;
+  return plans.find((p) => p.id === key || p.slug === key);
+};
 
-/** "$4,999". USD only. */
+/** "$995". USD only. */
 export const priceLabel = (p: Plan): string => `$${p.priceMonthly.toLocaleString('en-US')}`;

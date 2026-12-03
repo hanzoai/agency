@@ -1,20 +1,23 @@
 import { ArrowUpRight } from 'lucide-react';
-import { app } from '@/data/contact';
+import { checkoutUrl, choose } from '@/lib/commerce';
+import { planById, ladder } from '@/data/plans';
 
 const features = [
   {
-    title: "Agency",
-    description: "$4,999 a month. Send us the work. We ship it. One active workstream."
+    title: "Agency Starter",
+    description: "$995 a month. One managed AI workflow or automation, built and maintained by Hanzo."
   },
   {
-    title: "Forward Deployed",
-    description: "$9,999 a month. A named lead joins your team and pulls in Hanzo specialists."
+    title: "Have Hanzo Build It",
+    description: "$1,495 a month. Active build priority and ongoing delivery in your repositories."
   },
   {
-    title: "Embedded Pod",
-    description: "$24,999 a month. A named pod with reserved capacity and several workstreams."
+    title: "Pro, Forward Deployed & Pod",
+    description: "Scale from $4,999 Agency Pro to $9,999 Forward Deployed or a $24,999 Embedded Pod."
   },
 ];
+
+const starter = planById('agency-starter')!;
 
 const WhyHanzo = () => {
   return (
@@ -27,7 +30,7 @@ const WhyHanzo = () => {
             Your forward-deployed AI team.
           </h2>
           <p className="text-lg text-primary/80 reveal">
-            Twelve years of AI work. A hundred venture-funded startups. Agency from $4,999. Forward Deployed from $9,999. Embedded teams from $24,999.
+            Twelve years of AI work. A hundred venture-funded startups. {ladder}
           </p>
         </div>
 
@@ -45,8 +48,8 @@ const WhyHanzo = () => {
         </div>
 
         <div className="mt-14 text-center reveal flex flex-wrap gap-4 justify-center">
-          <a href={app.login} className="lets-talk-btn px-12">
-            Try Hanzo
+          <a href={checkoutUrl(starter)} onClick={() => choose(starter)} className="lets-talk-btn px-12">
+            Start at $995/mo
             <ArrowUpRight size={16} className="ml-1" />
           </a>
           <a

@@ -38,7 +38,7 @@ const Enterprise = () => {
                 <div className="bg-background/5 rounded-xl p-8 border border-border/20">
                   <h2 className="text-3xl font-bold mb-6">Your creative team's creative team™</h2>
                   <p className="text-lg mb-8">
-                    Public plans run from Agency at $4,999 to an Embedded Pod at $24,999. This page is for the engagement that does not fit a package.
+                    Public plans run from Agency Starter at $995 and Have Hanzo Build It at $1,495 up to an Embedded Pod at $24,999. This page is for the engagement that does not fit a package.
                   </p>
                   <ul className="space-y-4 mb-8">
                     <li className="flex">
@@ -318,7 +318,7 @@ const Enterprise = () => {
                   </Button>
                 </Link>
                 <p className="mt-4 text-foreground/70">
-                  Or <Link to="/pricing" className="text-accent hover:underline">see the three plans</Link>
+                  Or <Link to="/pricing" className="text-accent hover:underline">see all plans</Link>
                 </p>
               </div>
             </div>

@@ -112,7 +112,7 @@ const ServicesPage: React.FC = () => {
             <div className="max-w-4xl mx-auto text-center mb-16">
               <h2 className="text-4xl font-bold mb-4">Simple pricing. Serious execution.</h2>
               <p className="text-xl text-gray-300">
-                Agency from $4,999. Forward Deployed from $9,999. Embedded teams from $24,999.
+                Agency Starter from $995/mo. Have Hanzo Build It from $1,495/mo. Agency Pro $4,999. Forward Deployed $9,999. Embedded Pod $24,999.
               </p>
             </div>
 

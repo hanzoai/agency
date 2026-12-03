@@ -2,14 +2,25 @@ import { Check, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { plans, priceLabel, ladder } from '@/data/plans';
-import { choose, loginUrl } from '@/lib/commerce';
+import { choose, checkoutUrl } from '@/lib/commerce';
 
 /** The plans as cards. The home page, /pricing and /services all render this one grid. */
 export const PlanCards = () => (
-  <div className="grid lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
     {plans.map((plan) => (
-      <Card key={plan.id} className="border border-black/10 overflow-hidden flex flex-col h-full bg-[#282828]">
-        <CardHeader className="bg-black p-8 text-white text-center">
+      <Card
+        key={plan.id}
+        data-plan={plan.slug}
+        className={`overflow-hidden flex flex-col h-full bg-[#282828] ${
+          plan.popular ? 'border-2 border-white/80 shadow-xl' : 'border border-black/10'
+        }`}
+      >
+        <CardHeader className="bg-black p-8 text-white text-center relative">
+          {plan.badge && (
+            <span className="inline-block mx-auto mb-3 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-black">
+              {plan.badge}
+            </span>
+          )}
           <h3 className="text-2xl font-bold mb-2 uppercase">{plan.name}</h3>
           <p className="opacity-90">{plan.description}</p>
         </CardHeader>
@@ -32,8 +43,12 @@ export const PlanCards = () => (
         </CardContent>
 
         <CardFooter className="p-6 pt-0">
-          <a href={loginUrl(plan)} onClick={() => choose(plan)} className="lets-talk-btn w-full justify-center text-lg py-3">
-            Try Hanzo
+          <a
+            href={checkoutUrl(plan)}
+            onClick={() => choose(plan)}
+            className="lets-talk-btn w-full justify-center text-lg py-3"
+          >
+            Choose plan
             <ArrowUpRight size={20} className="ml-2" />
           </a>
         </CardFooter>
@@ -64,15 +79,16 @@ const Pricing = () => (
         <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-6 reveal">
           Simple pricing. Serious execution.
         </h2>
-        <p className="text-lg text-primary/80 max-w-2xl mx-auto reveal mb-2">
+        <p className="text-lg text-primary/80 max-w-3xl mx-auto reveal mb-2">
           {ladder}
         </p>
       </div>
 
       <div className="reveal-slide-up">
         <PlanCards />
-        <NeedMore />
       </div>
+
+      <NeedMore />
     </div>
   </section>
 );

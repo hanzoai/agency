@@ -13,30 +13,29 @@ const GradientBackground: React.FC<GradientBackgroundProps> = ({
   variant = 'primary',
   intensity = 'subtle',
   className = '',
-  children
+  children,
 }) => {
-  // Define gradient styles based on variant
   const gradientStyles = {
     primary: {
-      subtle: 'bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800',
-      medium: 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-700',
-      strong: 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-700 bg-blend-overlay'
+      subtle: 'bg-[#0a0a0a]',
+      medium: 'bg-gradient-to-b from-[#0f0f0f] via-[#0a0a0a] to-[#0a0a0a]',
+      strong: 'bg-gradient-to-b from-neutral-900/70 via-[#0a0a0a] to-[#0a0a0a]',
     },
     secondary: {
-      subtle: 'bg-gradient-to-tr from-gray-950 via-gray-900 to-gray-800',
-      medium: 'bg-gradient-to-tr from-gray-950 via-gray-900 to-gray-800/90',
-      strong: 'bg-gradient-to-tr from-gray-950 via-gray-900 to-gray-800/80'
+      subtle: 'bg-[#0a0a0a]',
+      medium: 'bg-gradient-to-b from-[#0a0a0a] via-[#0f0f0f] to-[#0a0a0a]',
+      strong: 'bg-gradient-to-b from-[#0a0a0a] via-neutral-900/60 to-[#0a0a0a]',
     },
     tertiary: {
-      subtle: 'bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950',
-      medium: 'bg-gradient-to-b from-gray-950 via-gray-900/95 to-gray-950',
-      strong: 'bg-gradient-to-b from-gray-950 via-gray-900/90 to-gray-950'
+      subtle: 'bg-[#0a0a0a]',
+      medium: 'bg-gradient-to-b from-[#0a0a0a] via-[#0d0d0d] to-[#0a0a0a]',
+      strong: 'bg-gradient-to-b from-[#0a0a0a] via-neutral-900/50 to-[#0a0a0a]',
     },
     accent: {
-      subtle: 'bg-gradient-to-r from-gray-900 via-gray-900/95 to-gray-900/90',
-      medium: 'bg-gradient-to-r from-gray-900 via-gray-800/95 to-gray-900/90',
-      strong: 'bg-gradient-to-r from-gray-900 via-gray-800/90 to-gray-900/85'
-    }
+      subtle: 'bg-[#0a0a0a]',
+      medium: 'bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_65%)]',
+      strong: 'bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_65%)]',
+    },
   };
 
   return (

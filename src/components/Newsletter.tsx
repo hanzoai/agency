@@ -136,25 +136,25 @@ const Newsletter = () => {
           type="email"
           inputMode="email"
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder="you@company.com"
           aria-label="Email address"
           required
           value={email}
           disabled={busy}
           onChange={(event) => setEmail(event.currentTarget.value)}
-          className="min-w-0 flex-1 rounded-full border border-white/25 bg-transparent px-5 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+          className="min-w-0 flex-1 rounded-md border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm text-white outline-none placeholder:text-neutral-500 focus:border-white/35"
         />
         <button
           type="submit"
           disabled={!ready}
-          className="rounded-full bg-white px-6 py-3 text-base font-medium text-black transition-opacity enabled:hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-md bg-white px-5 py-2.5 text-sm font-medium text-[#0a0a0a] transition-opacity enabled:hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {busy ? 'Subscribing…' : 'Subscribe'}
         </button>
       </div>
       <div ref={slot} />
       {error ? (
-        <p role="alert" className="text-sm text-white/80">
+        <p role="alert" className="text-xs text-neutral-400">
           {error}
         </p>
       ) : null}

@@ -1,351 +1,264 @@
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from './ui/button';
-import { buttonModifiers } from '@/lib/button-utils';
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { ladder } from '@/data/plans';
 import { app } from '@/data/contact';
 import './Services.css';
 
+const includedFeatures = [
+  'AI, engineering, product, design, and growth under one roof',
+  'Unlimited requests and revisions on active workstreams',
+  'Production-ready code, models, and design deliverables',
+  'Full source code and intellectual property ownership',
+  'Hanzo AI Cloud infrastructure and frontier model routing included',
+];
+
+const serviceCards = [
+  {
+    category: 'AI Engineering',
+    title: 'AI Pipeline Development',
+    description: 'End-to-end architecture from data ingestion to deployment with high-throughput, low-latency infrastructure.',
+    image: '/images/carousel/ai-pipeline-development.jpeg',
+  },
+  {
+    category: 'AI Engineering',
+    title: 'LLM Fine-Tuning',
+    description: 'Precision model adaptation and alignment for domain-specific intelligence with continuous evaluation.',
+    image: '/images/carousel/llm-fine-tuning.jpeg',
+  },
+  {
+    category: 'AI Engineering',
+    title: 'RAG System Implementation',
+    description: 'Enterprise retrieval-augmented generation across proprietary knowledge bases with verified semantic accuracy.',
+    image: '/images/carousel/rag-system-implementation.png',
+  },
+  {
+    category: 'AI Engineering',
+    title: 'AI-Enhanced Creative',
+    description: 'Human expertise multiplied by computational intelligence for creative velocity and precision.',
+    image: '/images/carousel/ai-enhanced-creative.jpg',
+  },
+  {
+    category: 'Creative Design',
+    title: 'Ad Creative',
+    description: 'Performance-tested creative systems built for measurable conversion across digital channels.',
+    image: '/images/carousel/ad-creative.jpeg',
+  },
+  {
+    category: 'Creative Design',
+    title: 'Social Media Creative',
+    description: 'High-signal assets engineered for engagement across Instagram, TikTok, LinkedIn, and X.',
+    image: '/images/carousel/social-media-creative.jpeg',
+  },
+  {
+    category: 'Creative Design',
+    title: 'Web Design',
+    description: 'Fast, responsive product and marketing surfaces built for conversion and architectural clarity.',
+    image: '/images/carousel/web-design.jpeg',
+  },
+  {
+    category: 'Creative Design',
+    title: 'Branding Services',
+    description: 'Complete identity systems, visual guidelines, typography, and component libraries built to scale.',
+    image: '/images/carousel/branding-services.jpeg',
+  },
+  {
+    category: 'Creative Design',
+    title: 'Presentation Design',
+    description: 'Executive narratives and investor decks combining sharp data visualization with clear storytelling.',
+    image: '/images/carousel/presentation-design.jpg',
+  },
+  {
+    category: 'Creative Design',
+    title: 'Illustration Design',
+    description: 'Custom technical diagrams, iconography, and visual storytelling engineered for brand recognition.',
+    image: '/images/carousel/illustration-design.jpeg',
+  },
+  {
+    category: 'Specialized Production',
+    title: 'Video Production',
+    description: 'Streamlined launch films and product demos from script and storyboard to final grade.',
+    image: '/images/carousel/video-production.jpeg',
+  },
+  {
+    category: 'Specialized Production',
+    title: 'Motion Design',
+    description: 'Dynamic visual systems, UI motion, and kinetic typography for digital surfaces.',
+    image: '/images/carousel/motion-design.jpg',
+  },
+  {
+    category: 'Specialized Production',
+    title: '3D & AR Design',
+    description: 'Interactive 3D product visuals and spatial experiences for modern hardware and software.',
+    image: '/images/carousel/3d-and-ar-design.jpeg',
+  },
+];
+
 const Services = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // Left card content
-  const leftCardContent = {
-    badge: "THREE PLANS",
-    title: "Simple pricing. Serious execution.",
-    description: ladder,
-    subtext: "We do the work. We join your team. We bring a team. Anything larger is a conversation."
-  };
-
-  // Right card features - separate first line and subtext
-  const includedFeatures: { text: string; isBold?: boolean; isSubtext?: boolean }[] = [
-    { text: "AI, engineering, product, design and growth", isBold: true },
-    { text: "Unlimited requests and revisions on the active work" },
-    { text: "Production-ready deliverables" },
-    { text: "Full source code and IP ownership" },
-    { text: "Hanzo AI Cloud included" }
-  ];
-
-  // Service cards data with AI solutions first
-  const serviceCards = [
-    {
-      category: "AI Engineering",
-      title: "AI Pipeline Development",
-      description: "End-to-end architecture from data ingestion to deployment with high-throughput, low-latency infrastructure",
-      image: "/images/carousel/ai-pipeline-development.jpeg"
-    },
-    {
-      category: "AI Engineering",
-      title: "LLM Fine-Tuning",
-      description: "Precision model adaptation and alignment for domain-specific intelligence with continuous evaluation",
-      image: "/images/carousel/llm-fine-tuning.jpeg"
-    },
-    {
-      category: "AI Engineering",
-      title: "RAG System Implementation",
-      description: "Enterprise retrieval-augmented generation across proprietary knowledge bases with verified semantic accuracy",
-      image: "/images/carousel/rag-system-implementation.png"
-    },
-    {
-      category: "AI Engineering",
-      title: "AI-Enhanced Creative",
-      description: "Human expertise multiplied by computational intelligence for unprecedented creative velocity and precision",
-      image: "/images/carousel/ai-enhanced-creative.jpg"
-    },
-    {
-      category: "Creative Design",
-      title: "Ad Creative",
-      description: "AI-powered designs that drive measurable performance across all digital platforms and campaigns",
-      image: "/images/carousel/ad-creative.jpeg"
-    },
-    {
-      category: "Creative Design",
-      title: "Social Media Creative",
-      description: "Algorithm-optimized assets for maximum engagement on Instagram, TikTok, LinkedIn, and more",
-      image: "/images/carousel/social-media-creative.jpeg"
-    },
-    {
-      category: "Creative Design",
-      title: "Web Design",
-      description: "User-centric experiences built for conversions with responsive layouts and intuitive navigation",
-      image: "/images/carousel/web-design.jpeg"
-    },
-    {
-      category: "Creative Design",
-      title: "Branding Services",
-      description: "Data-driven identity systems for market differentiation including logos, guidelines, and assets",
-      image: "/images/carousel/branding-services.jpeg"
-    },
-    {
-      category: "Creative Design",
-      title: "Presentation Design",
-      description: "Strategic narratives that elevate your message with data visualization and compelling storytelling",
-      image: "/images/carousel/presentation-design.jpg"
-    },
-    {
-      category: "Creative Design",
-      title: "Illustration Design",
-      description: "Visual storytelling engineered for brand recognition through custom icons, infographics, and artwork",
-      image: "/images/carousel/illustration-design.jpeg"
-    },
-    {
-      category: "Specialized Production",
-      title: "Video Production",
-      description: "Streamlined production systems for cinematic quality at scale from concept to final delivery",
-      image: "/images/carousel/video-production.jpeg"
-    },
-    {
-      category: "Specialized Production",
-      title: "Motion Design",
-      description: "Dynamic visual systems for digital environments including animations, transitions, and effects",
-      image: "/images/carousel/motion-design.jpg"
-    },
-    {
-      category: "Specialized Production",
-      title: "3D & AR Design",
-      description: "Immersive experiences with practical implementation for products, spaces, and interactions",
-      image: "/images/carousel/3d-and-ar-design.jpeg"
-    }
-  ];
-
   const checkScroll = () => {
-    if (carouselRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
-      setCanScrollLeft(scrollLeft > 0);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
-    }
+    if (!carouselRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+    setCanScrollLeft(scrollLeft > 4);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
   };
 
   useEffect(() => {
     checkScroll();
     const carousel = carouselRef.current;
-    if (carousel) {
-      carousel.addEventListener('scroll', checkScroll);
-      return () => carousel.removeEventListener('scroll', checkScroll);
-    }
+    if (!carousel) return;
+    carousel.addEventListener('scroll', checkScroll);
+    window.addEventListener('resize', checkScroll);
+    return () => {
+      carousel.removeEventListener('scroll', checkScroll);
+      window.removeEventListener('resize', checkScroll);
+    };
   }, []);
 
-  const scrollToIndex = (index: number) => {
-    if (carouselRef.current) {
-      const cardWidth = 520; // Approximate card width including gap
-      carouselRef.current.scrollTo({
-        left: index * cardWidth,
-        behavior: 'smooth'
-      });
-      setCurrentIndex(index);
-    }
-  };
-
-  const scrollLeft = () => {
-    if (currentIndex > 0) {
-      scrollToIndex(currentIndex - 1);
-    }
-  };
-
-  const scrollRight = () => {
-    if (currentIndex < serviceCards.length - 1) {
-      scrollToIndex(currentIndex + 1);
-    }
+  const scrollByCard = (direction: -1 | 1) => {
+    if (!carouselRef.current) return;
+    carouselRef.current.scrollBy({ left: direction * 400, behavior: 'smooth' });
   };
 
   return (
-    <section id="services" className="py-24 lg:py-32 bg-background">
+    <section id="services" className="section-padding bg-[#0a0a0a] border-b border-white/10">
       <div className="container-custom">
         {/* Section Title */}
-        <div className="text-center mb-12 lg:mb-16">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-            A subscription built to<br />
-            <em className="italic">fuel your growth</em>
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="eyebrow mb-4">SUBSCRIPTION MODEL</div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight chrome-text">
+            A subscription built to fuel your growth
           </h2>
         </div>
 
-        {/* Two-card layout with responsive stacking */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-6 xl:gap-8 mb-16">
-          {/* Left Card - Black background */}
-          <div className="bg-black services-card text-white rounded-3xl p-8 md:p-10 lg:p-12 flex flex-col justify-between services-card-container border border-gray-700">
+        {/* Two obsidian cards aligned with hanzo.ai DESIGN.md */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-24">
+          <div className="rounded-2xl border border-white/15 bg-gradient-to-br from-neutral-900/90 to-[#0a0a0a] p-8 sm:p-10 flex flex-col justify-between">
             <div>
-              <div className="inline-block bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
-                <span className="text-xs md:text-sm font-medium uppercase tracking-wide">{leftCardContent.badge}</span>
+              <div className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 mb-6">
+                <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/75">
+                  Flexible Tiers
+                </span>
               </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 leading-tight">
-                {leftCardContent.title}
-              </h2>
-              <p className="text-base md:text-lg xl:text-xl mb-4 text-white/90 leading-relaxed">
-                {leftCardContent.description}
-              </p>
-              <p className="text-sm md:text-base text-white/70">
-                {leftCardContent.subtext}
-              </p>
-            </div>
-            <div className="mt-8">
-              <a href={app.login} className="block">
-                <Button
-                  size="lg"
-                  className="bg-white hover:bg-gray-100 text-black w-full px-8 py-6 rounded-full text-base md:text-lg font-semibold transition-all border border-gray-700 cursor-pointer"
-                >
-                  Try Hanzo
-                </Button>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Card - Light beige background */}
-          <div className="services-right-card services-card rounded-3xl p-8 md:p-10 lg:p-12 flex flex-col justify-between border border-gray-700">
-            <div>
-              <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-8 text-black">
-                On every <em className="services-italic-text">plan.</em>
+              <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4 leading-tight">
+                Simple pricing. Serious execution.
               </h3>
-              <div className="space-y-3 services-feature-list">
-                {includedFeatures.map((feature, index) => (
-                  <div
-                    key={index}
-                    className={`flex items-start ${feature.isSubtext ? 'ml-7 -mt-3' : ''}`}
-                  >
-                    {!feature.isSubtext && (
-                      <Check
-                        size={20}
-                        className="services-check-icon mr-3 flex-shrink-0 mt-0.5"
-                      />
-                    )}
-                    <span className={`
-                      ${feature.isBold ? 'font-semibold' : ''}
-                      ${feature.isSubtext ? 'text-sm text-gray-600' : 'text-black'}
-                      leading-relaxed
-                    `}>
-                      {feature.text}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <p className="text-base text-white/80 leading-relaxed mb-3">
+                {ladder}
+              </p>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                We do the work. We join your team. We bring a team. Anything larger is a conversation.
+              </p>
             </div>
-            <div className="mt-8">
-              <a href="/pricing" className="block">
-                <Button
-                  size="lg"
-                  className="w-full bg-black hover:bg-gray-900 text-white px-8 py-6 rounded-full text-base md:text-lg font-semibold transition-all border border-gray-700"
-                >
-                  See pricing
-                </Button>
+            <div className="mt-8 pt-6 border-t border-white/10">
+              <a href={app.login} className="btn-primary w-full py-3">
+                <span>Try Hanzo</span>
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Services Carousel Section - Full Width */}
-      <div className="mt-32 md:mt-48 services-full-width-section">
-        <div className="container-custom mb-12">
-          <div className="flex items-center justify-between">
+          <div className="rounded-2xl border border-white/10 bg-[#0f0f0f] p-8 sm:p-10 flex flex-col justify-between">
             <div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">Our Services</h2>
-              <p className="text-lg md:text-xl text-foreground/70">
-                Frontier AI engineering, autonomous systems, and category-defining design — built for speed and scale.
-              </p>
+              <div className="eyebrow mb-4">INCLUDED ON EVERY PLAN</div>
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-6">
+                Built on Hanzo AI Cloud.
+              </h3>
+              <ul className="space-y-4">
+                {includedFeatures.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 text-sm sm:text-base text-white/85">
+                    <Check className="h-4 w-4 text-white/70 mt-1 flex-shrink-0" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <a href="/services" className="hidden md:block">
-              <Button
-                variant="outline"
-                className="rounded-full px-8 py-3 border-white/20 hover:bg-white/5 text-white text-sm font-medium"
-              >
-                VIEW ALL
-              </Button>
-            </a>
+            <div className="mt-8 pt-6 border-t border-white/10">
+              <Link to="/pricing" className="btn-secondary w-full py-3">
+                <span>See pricing</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Carousel Container - Full Width */}
-        <div className="relative services-carousel-wrapper">
-          {/* Navigation Buttons */}
-          <div className="container-custom">
+        {/* Services Header + Controls */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div className="eyebrow mb-3">CAPABILITIES</div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
+              Our Services
+            </h2>
+            <p className="text-base text-neutral-400 max-w-2xl">
+              Frontier AI engineering, autonomous systems, and category-defining design — built for speed and scale.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
             <button
-              onClick={scrollRight}
-              disabled={!canScrollRight}
-              className={`absolute right-4 md:right-8 top-[50%] -translate-y-1/2 z-10 p-3 rounded-full bg-black/80 border border-gray-700 text-white transition-all ${
-                !canScrollRight ? 'opacity-50 cursor-not-allowed' : 'hover:bg-black hover:scale-110'
-              } hidden md:block`}
+              type="button"
+              onClick={() => scrollByCard(-1)}
+              disabled={!canScrollLeft}
+              aria-label="Scroll services left"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] text-white transition-colors hover:bg-white/[0.08] disabled:opacity-35 disabled:cursor-not-allowed"
             >
-              <ChevronRight size={24} />
+              <ChevronLeft className="h-4 w-4" />
             </button>
-          </div>
-
-          {/* Carousel - with same left padding as container but extending to right edge */}
-          <div className="carousel-scroll-container">
-            <div
-              ref={carouselRef}
-              className="flex gap-8 overflow-x-auto scrollbar-hide scroll-smooth pb-8 px-4 md:px-8"
-              style={{
-                scrollSnapType: 'x mandatory'
-              }}
+            <button
+              type="button"
+              onClick={() => scrollByCard(1)}
+              disabled={!canScrollRight}
+              aria-label="Scroll services right"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] text-white transition-colors hover:bg-white/[0.08] disabled:opacity-35 disabled:cursor-not-allowed"
             >
-              {serviceCards.map((service, index) => (
-                <div
-                  key={index}
-                  className={`flex-none w-[380px] md:w-[480px] ${index === 0 ? 'ml-auto' : ''}`}
-                  style={{ scrollSnapAlign: 'start' }}
-                >
-                  <div className="relative h-full">
-                    {/* Card Container with Hover Effect */}
-                    <div className="relative group cursor-pointer">
-                      {/* Top Image Card - Separate rounded rectangle */}
-                      <div className="bg-black border border-gray-800 rounded-[24px] overflow-hidden h-[260px] mb-4 transition-all duration-300 group-hover:border-gray-700">
-                        <div className="relative h-full bg-gray-900">
-                          {service.image ? (
-                            <img
-                              src={service.image}
-                              alt={service.title}
-                              className={`w-full h-full object-cover ${service.title === "Social Media Creative" ? "object-[center_75%]" : ""}`}
-                              onError={(e) => {
-                                console.error(`Failed to load image for ${service.title}: ${service.image}`);
-                                const img = e.target as HTMLImageElement;
-                                img.style.display = 'none';
-                                const parent = img.parentElement;
-                                if (parent && !parent.querySelector('.error-placeholder')) {
-                                  const placeholder = document.createElement('div');
-                                  placeholder.className = 'error-placeholder absolute inset-0 flex items-center justify-center';
-                                  placeholder.innerHTML = '<span class="text-gray-500 text-sm font-medium">Image not found</span>';
-                                  parent.appendChild(placeholder);
-                                }
-                              }}
-                            />
-                          ) : (
-                            <div className="absolute inset-0 flex items-center justify-center">
-                              <span className="text-gray-500 text-sm font-medium">Image Placeholder</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Bottom Content Card - Separate rounded rectangle */}
-                      <div className="bg-black border border-gray-800 rounded-[24px] p-8 transition-all duration-300 group-hover:border-gray-700 group-hover:transform group-hover:-translate-y-2">
-                        <h3 className="text-[18px] font-bold mb-4 text-white">
-                          {service.title} -<br />
-                          <span className="font-normal italic text-gray-400">{service.category}</span>
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-[1.6] service-description">
-                          {service.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+              <ChevronRight className="h-4 w-4" />
+            </button>
+            <Link to="/services" className="btn-outline ml-2 px-4 py-2 text-xs font-mono uppercase tracking-wider">
+              View all
+            </Link>
           </div>
         </div>
 
-        {/* Mobile View All Button */}
-        <div className="container-custom mt-8 md:hidden">
-          <a href="/services" className="block">
-            <Button
-              variant="outline"
-              className="w-full rounded-full px-8 py-3 border-white/20 hover:bg-white/5 text-white text-sm font-medium"
-            >
-              VIEW ALL
-            </Button>
-          </a>
+        {/* Horizontal Carousel */}
+        <div className="services-carousel-wrapper">
+          <div
+            ref={carouselRef}
+            className="flex gap-5 overflow-x-auto scrollbar-hide scroll-smooth pb-2"
+            style={{ scrollSnapType: 'x mandatory' }}
+          >
+            {serviceCards.map((service) => (
+              <Link
+                key={service.title}
+                to="/services"
+                className="group flex-none w-[300px] sm:w-[360px] rounded-2xl border border-white/10 bg-[#0f0f0f] overflow-hidden transition-colors hover:border-white/25 flex flex-col"
+                style={{ scrollSnapAlign: 'start' }}
+              >
+                <div className="h-48 w-full bg-neutral-900 overflow-hidden border-b border-white/10">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    loading="lazy"
+                    className={`w-full h-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-[1.03] group-hover:opacity-100 ${
+                      service.title === 'Social Media Creative' ? 'object-[center_75%]' : ''
+                    }`}
+                  />
+                </div>
+                <div className="p-6 flex-1 flex flex-col">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-neutral-500 mb-2">
+                    {service.category}
+                  </span>
+                  <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-white/90">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed service-description">
+                    {service.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

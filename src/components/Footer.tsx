@@ -1,4 +1,15 @@
-import { ArrowUpRight, Instagram, Facebook, Twitter, Github, MessageSquare, Mail, MapPin, Phone, ArrowRight, ChevronRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Instagram,
+  Facebook,
+  Twitter,
+  Github,
+  MessageSquare,
+  Mail,
+  MapPin,
+  Phone,
+  ArrowRight,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { app, contact } from '@/data/contact';
 import { Wordmark } from './Wordmark';
@@ -7,196 +18,238 @@ import Newsletter from './Newsletter';
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-
   return (
-    <footer
-      style={{
-        position: 'relative',
-        background: 'var(--background, #000)',
-        paddingBlock: 'var(--band) calc(var(--band) / 2)',
-        borderTop: '1px solid var(--pane-edge)',
-        overflow: 'visible',
-      }}
-    >
-
-      <div className="container-custom relative z-10">
-        {/* Top Section with Newsletter */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16 pb-16 border-b border-gray-800">
-          <div className="space-y-6">
-            <h2 className="text-white text-3xl font-bold tracking-tight leading-tight">
-              Join our newsletter to stay<br /> in the AI transformation loop
+    <footer className="relative bg-[#0a0a0a] border-t border-white/10 pt-16 pb-12">
+      <div className="container-custom">
+        {/* Newsletter Band */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 pb-14 mb-14 border-b border-white/10 items-center">
+          <div className="space-y-3">
+            <div className="eyebrow">DISPATCH</div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Stay in the AI engineering loop
             </h2>
-            <p className="text-gray-400 text-lg max-w-md">
-              Get the latest AI insights, case studies, and strategic updates directly in your inbox.
+            <p className="text-sm sm:text-base text-neutral-400 max-w-md">
+              Case studies, product launches, and frontier AI engineering notes from the Hanzo team.
             </p>
           </div>
 
-          <div className="flex items-center">
+          <div className="flex lg:justify-end">
             <Newsletter />
           </div>
         </div>
 
-        {/* Main Footer Navigation */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-20">
-          {/* Brand Section */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="flex items-center gap-3 group transition-all duration-300 ease-in-out transform hover:translate-x-1">
-              <Wordmark size={40} />
-            </div>
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <Wordmark size={34} />
 
-            <p className="text-gray-400 text-lg max-w-md leading-relaxed">
-              The studio. Market analysis, product, brand, and growth. The platform is{' '}
-              <a href="https://hanzo.ai" className="text-white underline">Hanzo AI</a>.
+            <p className="text-sm text-neutral-400 max-w-sm leading-relaxed">
+              The forward-deployed AI studio. Engineering, product, brand, and growth built on{' '}
+              <a
+                href="https://hanzo.ai"
+                className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
+              >
+                Hanzo AI
+              </a>
+              .
             </p>
 
-            <div className="pt-4 flex flex-col gap-3 w-fit">
-              <a href={contact.booking}
-                className="group bg-white text-black border border-gray-700 px-8 py-3.5 rounded-full font-medium hover:bg-gray-100 transition-all duration-200 ease-in-out inline-flex items-center justify-start whitespace-nowrap">
-                Schedule a Consultation
-                <ArrowUpRight className="ml-2 h-5 w-5 transition-transform duration-300 ease-in-out group-hover:translate-x-1 group-hover:-translate-y-1" />
+            <div className="pt-2 flex flex-wrap gap-2.5">
+              <a
+                href={contact.booking}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary px-4 py-2 text-xs sm:text-sm"
+              >
+                <span>Schedule a call</span>
+                <ArrowUpRight className="h-4 w-4" />
               </a>
-              <a href={app.login}
-                className="group bg-transparent text-white border border-gray-700 hover:border-white px-8 py-3.5 rounded-full font-medium hover:bg-black/20 transition-all duration-200 ease-in-out inline-flex items-center justify-between whitespace-nowrap">
-                Log in to Hanzo
-                <ArrowRight className="h-5 w-5 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
+              <a
+                href={app.login}
+                className="btn-secondary px-4 py-2 text-xs sm:text-sm"
+              >
+                <span>Log in</span>
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Navigation Links */}
-          <div className="lg:col-span-2 space-y-6">
-            <h3 className="text-white text-lg font-medium">Services</h3>
-            <ul className="space-y-3">
+          {/* Services */}
+          <div className="lg:col-span-2 space-y-4">
+            <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-neutral-500">
+              Services
+            </h3>
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/services/creative" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">Creative Design</span>
+                <Link to="/services/creative" className="text-neutral-400 hover:text-white transition-colors">
+                  Creative Design
                 </Link>
               </li>
               <li>
-                <Link to="/services/motion-video" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">Production</span>
+                <Link to="/services/motion-video" className="text-neutral-400 hover:text-white transition-colors">
+                  Production
                 </Link>
               </li>
               <li>
-                <Link to="/services/ai-solutions" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">AI Services</span>
+                <Link to="/services/ai-solutions" className="text-neutral-400 hover:text-white transition-colors">
+                  AI Engineering
                 </Link>
               </li>
               <li>
-                <Link to="/services/marketing-strategy" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">Marketing</span>
+                <Link to="/services/marketing-strategy" className="text-neutral-400 hover:text-white transition-colors">
+                  Growth & Marketing
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">Pricing</span>
+                <Link to="/pricing" className="text-neutral-400 hover:text-white transition-colors">
+                  Pricing
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-2 space-y-6">
-            <h3 className="text-white text-lg font-medium">Solutions</h3>
-            <ul className="space-y-3">
+          {/* Solutions */}
+          <div className="lg:col-span-2 space-y-4">
+            <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-neutral-500">
+              Solutions
+            </h3>
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/solutions?capability=cloud" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">Cloud</span>
+                <Link to="/solutions?capability=cloud" className="text-neutral-400 hover:text-white transition-colors">
+                  Cloud
                 </Link>
               </li>
               <li>
-                <Link to="/solutions?capability=data-ai" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">Data & AI</span>
+                <Link to="/solutions?capability=data-ai" className="text-neutral-400 hover:text-white transition-colors">
+                  Data & AI
                 </Link>
               </li>
               <li>
-                <Link to="/solutions?capability=digital-engineering" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">Digital Engineering</span>
+                <Link to="/solutions?capability=digital-engineering" className="text-neutral-400 hover:text-white transition-colors">
+                  Digital Engineering
                 </Link>
               </li>
               <li>
-                <Link to="/solutions?industry=automotive" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">Automotive</span>
+                <Link to="/our-work" className="text-neutral-400 hover:text-white transition-colors">
+                  Case Studies
                 </Link>
               </li>
               <li>
-                <Link to="/solutions" className="text-gray-400 hover:text-white transition-colors inline-flex items-center group">
-                  <ChevronRight className="h-4 w-0 opacity-0 transition-all duration-200 group-hover:w-4 group-hover:opacity-100" />
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">All solutions</span>
+                <Link to="/enterprise" className="text-neutral-400 hover:text-white transition-colors">
+                  Enterprise
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-4 space-y-6">
-            <h3 className="text-white text-lg font-medium">Contact</h3>
-            <ul className="space-y-5">
-              <li className="flex items-start gap-3 group hover:translate-x-1 transition-transform duration-200">
-                <MapPin size={20} className="text-gray-400 mt-1 flex-shrink-0 group-hover:text-primary transition-colors duration-200" />
-                <span className="text-gray-400 group-hover:text-white transition-colors duration-200">
-                  {contact.entity}<br />
-                  {contact.address[0]}<br />
+          {/* Contact */}
+          <div className="lg:col-span-4 space-y-4">
+            <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-neutral-500">
+              Contact
+            </h3>
+            <ul className="space-y-3.5 text-sm">
+              <li className="flex items-start gap-3 text-neutral-400">
+                <MapPin className="h-4 w-4 text-neutral-500 mt-0.5 shrink-0" />
+                <span>
+                  {contact.entity}
+                  <br />
+                  {contact.address[0]}
+                  <br />
                   {contact.address[1]}
                 </span>
               </li>
-              <li className="flex items-center gap-3 group hover:translate-x-1 transition-transform duration-200">
-                <Mail size={20} className="text-gray-400 flex-shrink-0 group-hover:text-primary transition-colors duration-200" />
-                <a href={`mailto:${contact.email}`} className="text-gray-400 group-hover:text-white transition-colors duration-200">{contact.email}</a>
+              <li className="flex items-center gap-3">
+                <Mail className="h-4 w-4 text-neutral-500 shrink-0" />
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="text-neutral-400 hover:text-white transition-colors"
+                >
+                  {contact.email}
+                </a>
               </li>
-              <li className="flex items-center gap-3 group hover:translate-x-1 transition-transform duration-200">
-                <Phone size={20} className="text-gray-400 flex-shrink-0 group-hover:text-primary transition-colors duration-200" />
-                <a href={contact.phoneHref} className="text-gray-400 group-hover:text-white transition-colors duration-200">{contact.phone}</a>
+              <li className="flex items-center gap-3">
+                <Phone className="h-4 w-4 text-neutral-500 shrink-0" />
+                <a
+                  href={contact.phoneHref}
+                  className="text-neutral-400 hover:text-white transition-colors"
+                >
+                  {contact.phone}
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="text-gray-500 mb-6 md:mb-0 flex items-center">
+        {/* Bottom Legal & Social Row */}
+        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-neutral-500">
+          <div className="flex flex-wrap items-center gap-2">
             <span>© {currentYear} {contact.entity}</span>
-            <span className="mx-2 text-gray-700">•</span>
-            <span className="flex items-center text-primary/80">
-              <span className="mr-1">Made with</span>
-              <span className="relative inline-flex h-3 w-3 mx-1">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-              </span>
-              <span className="ml-1">AI + Human Creativity</span>
-            </span>
+            <span className="text-neutral-700">·</span>
+            <span>{contact.address[0]}, {contact.address[1]}</span>
           </div>
 
-          <div className="flex space-x-6">
-            <a href="https://www.instagram.com/hanzoai" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform duration-200">
-              <Instagram size={20} />
+          <div className="flex items-center gap-5">
+            <a
+              href="https://www.instagram.com/hanzoai"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-neutral-500 hover:text-white transition-colors"
+            >
+              <Instagram className="h-4 w-4" />
             </a>
-            <a href="https://www.facebook.com/hanzo-inc" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform duration-200">
-              <Facebook size={20} />
+            <a
+              href="https://www.facebook.com/hanzo-inc"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="text-neutral-500 hover:text-white transition-colors"
+            >
+              <Facebook className="h-4 w-4" />
             </a>
-            <a href="https://x.com/hanzoai" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform duration-200">
-              <Twitter size={20} />
+            <a
+              href="https://x.com/hanzoai"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              className="text-neutral-500 hover:text-white transition-colors"
+            >
+              <Twitter className="h-4 w-4" />
             </a>
-            <a href="https://github.com/hanzoai" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform duration-200">
-              <Github size={20} />
+            <a
+              href="https://github.com/hanzoai"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="text-neutral-500 hover:text-white transition-colors"
+            >
+              <Github className="h-4 w-4" />
             </a>
-            <a href="https://discord.com/invite/Xxxxxxx" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors hover:scale-110 transform duration-200">
-              <MessageSquare size={20} />
+            <a
+              href="https://discord.gg/hanzo"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Discord"
+              className="text-neutral-500 hover:text-white transition-colors"
+            >
+              <MessageSquare className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="hidden md:flex space-x-6 text-sm">
-            <a href="https://hanzo.ai" className="text-gray-500 hover:text-white transition-colors">Hanzo AI</a>
-            <Link to="/terms" className="text-gray-500 hover:text-white transition-colors">Terms</Link>
-            <Link to="/privacy" className="text-gray-500 hover:text-white transition-colors">Privacy</Link>
-            <Link to="/cookies" className="text-gray-500 hover:text-white transition-colors">Cookies</Link>
+          <div className="flex items-center gap-5">
+            <a href="https://hanzo.ai" className="text-neutral-500 hover:text-white transition-colors">
+              Hanzo AI
+            </a>
+            <Link to="/terms" className="text-neutral-500 hover:text-white transition-colors">
+              Terms
+            </Link>
+            <Link to="/privacy" className="text-neutral-500 hover:text-white transition-colors">
+              Privacy
+            </Link>
+            <Link to="/cookies" className="text-neutral-500 hover:text-white transition-colors">
+              Cookies
+            </Link>
           </div>
         </div>
       </div>

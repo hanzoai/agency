@@ -1,137 +1,152 @@
-import { useState, useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { app } from '@/data/contact';
 import './Hero.css';
 
 const clientLogos = [
-  'Triller', 'Damon', 'Bellabeat', 'Unikrn', 'Cover', 'Casper', 'Myle', 'Drumpants', 'Cove', 'Aura', 'KANOA', 'SKULLY'
+  'Triller',
+  'Damon',
+  'Bellabeat',
+  'Unikrn',
+  'Cover',
+  'Casper',
+  'Myle',
+  'Drumpants',
+  'Cove',
+  'Aura',
+  'KANOA',
+  'SKULLY',
+];
+
+const heroMetrics = [
+  { value: '$1B+', label: 'Client revenue generated' },
+  { value: '100M+', label: 'Users acquired' },
+  { value: '12+', label: 'Years of AI engineering' },
+  { value: '100+', label: 'Venture-funded startups' },
 ];
 
 const Hero = () => {
-  const [scrollPosition, setScrollPosition] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollPosition(window.scrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    // overflow-x-clip: the decorative blurs below sit at -right-20 and animate
-    // outward, so their right edge lands past the viewport and the whole
-    // document scrolls sideways at >=sm. Clip rather than hide -- `hidden`
-    // would force overflow-y to auto and make this a scroll container.
-    <div className="bg-black text-white overflow-x-clip">
-      {/* Main Hero Section */}
-      <div className="min-h-screen flex flex-col pt-16">
-        <div className="flex-grow flex items-center">
-          <div className="container-custom pt-16 pb-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-              {/* Text Content - Centered on mobile */}
-              <div className="relative z-10 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono mb-6 backdrop-blur-md">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>AI, engineering, design and growth</span>
-                </div>
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-                  <span className="animated-text-container">
-                    <span className="animated-text">Give your team</span>{' '}
-                    <span className="animated-text animated-underline">AI super powers.</span>
-                  </span>
-                </h1>
-                <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-10 max-w-xl mx-auto lg:mx-0 mt-6 lg:mt-8">
-                  Engineering, product, design and growth, working beside your team on Hanzo AI Cloud.
-                </p>
-                <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start">
-                  <a
-                    href="#pricing"
-                    className="bg-white text-black px-6 sm:px-8 py-3 sm:py-3.5 rounded-full font-semibold transition hover:bg-white/90 flex items-center justify-center rainbow-hover-btn w-full sm:w-auto text-sm shadow-lg cursor-pointer"
-                  >
-                    <span>See pricing</span> <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                  <Link
-                    to="/contact"
-                    className="bg-purple-600/30 hover:bg-purple-600/40 border border-purple-500/40 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-purple-200 font-semibold transition text-center w-full sm:w-auto text-sm cursor-pointer"
-                  >
-                    <span>Talk to us</span>
-                  </Link>
-                </div>
-              </div>
+    <section className="relative overflow-x-clip bg-[#0a0a0a] text-[#fafafa] pt-[60px]">
+      {/* Subtle monochrome top illumination — DESIGN.md §4.4 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(255,255,255,0.09),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_55%_at_50%_15%,#000_35%,transparent_100%)]"
+      />
 
-              {/* Hero Graphics - Hidden on small mobile, centered on larger screens */}
-              <div className="relative hidden sm:block">
-                <div className="absolute -top-20 -right-20 w-64 h-64 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full blur-3xl animate-float -z-10"></div>
-                <div className="absolute bottom-10 -left-10 w-48 h-48 bg-gradient-to-tr from-green-500/20 to-cyan-500/20 rounded-full blur-3xl animate-float-delayed -z-10"></div>
+      <div className="container-custom relative z-10 py-20 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: Editorial headline & CTAs */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            <div className="eyebrow-pill mb-7">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span>Hanzo Agency · Forward-Deployed AI Studio</span>
+            </div>
 
-                <div className="relative bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-6 lg:p-8 shadow-2xl">
-                  <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg blur-lg opacity-20 animate-pulse-slow -z-10"></div>
-                  <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-lg blur-lg opacity-20 animate-pulse-slow-delayed -z-10"></div>
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6 chrome-text">
+              Give your team AI superpowers.
+            </h1>
 
-                  <div className="text-sm text-gray-400 mb-2 text-center lg:text-left">THE AI-POWERED ENGINE</div>
-                  <h3 className="text-xl lg:text-2xl font-bold mb-4 text-center lg:text-left">$1B+ in client revenue, 100M+ users acquired for our partners</h3>
+            <p className="text-lg sm:text-xl text-neutral-400 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+              Engineering, product, design, and growth working directly beside your team on Hanzo AI Cloud.
+            </p>
 
-                  <div className="grid grid-cols-2 gap-3 lg:gap-4 mt-6 lg:mt-8">
-                    <div className="bg-gray-800/50 rounded-lg p-3 lg:p-4 text-center">
-                      <div className="text-2xl lg:text-3xl font-bold text-white">$1B+</div>
-                      <div className="text-xs lg:text-sm text-gray-400">client revenue</div>
-                    </div>
-                    <div className="bg-gray-800/50 rounded-lg p-3 lg:p-4 text-center">
-                      <div className="text-2xl lg:text-3xl font-bold text-white">100M+</div>
-                      <div className="text-xs lg:text-sm text-gray-400">users acquired</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Mobile Stats - Visible only on small screens */}
-              <div className="sm:hidden mt-8">
-                <div className="bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-6">
-                  <div className="text-sm text-gray-400 mb-2 text-center">THE AI-POWERED ENGINE</div>
-                  <h3 className="text-xl font-bold mb-4 text-center">$1B+ in client revenue generated</h3>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-gray-800/50 rounded-lg p-3 text-center">
-                      <div className="text-2xl font-bold text-white">$1B+</div>
-                      <div className="text-xs text-gray-400">client revenue</div>
-                    </div>
-                    <div className="bg-gray-800/50 rounded-lg p-3 text-center">
-                      <div className="text-2xl font-bold text-white">100M+</div>
-                      <div className="text-xs text-gray-400">users acquired</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <a
+                href="#pricing"
+                className="btn-primary w-full sm:w-auto px-6 py-3"
+              >
+                <span>See pricing</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <Link
+                to="/contact"
+                className="btn-secondary w-full sm:w-auto px-6 py-3"
+              >
+                <span>Talk to us</span>
+                <ArrowUpRight className="h-4 w-4 text-white/60" />
+              </Link>
+              <a
+                href={app.home}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-neutral-400 hover:text-white transition-colors"
+              >
+                <span>Explore Hanzo AI</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
-        </div>
 
-        {/* Scrolling Clients Section */}
-        <div className="py-8 lg:py-12 border-t border-gray-800/50 backdrop-blur-md bg-black/30">
-          <div className="container-custom">
-            <div className="flex flex-col lg:flex-row justify-between items-center gap-4">
-              <div className="text-sm lg:text-base uppercase text-white font-medium text-center lg:text-left">
-                Trusted by<br className="hidden lg:block" />
-                <span className="lg:hidden"> </span>industry leaders
+          {/* Right: Obsidian architectural studio card */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-white/10 bg-[#0f0f0f]/90 backdrop-blur-xl p-6 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                <span className="eyebrow">THE STUDIO ENGINE</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-mono text-white/70">
+                  Hanzo AI Cloud
+                </span>
               </div>
-              <div className="hidden lg:block h-px bg-gray-800 flex-grow mx-8"></div>
-              <div className="overflow-hidden relative w-full lg:w-3/4">
-                <div className="flex animate-marquee whitespace-nowrap">
-                  {/* Repeat the logos 4 times for smoother infinite scroll */}
-                  {[...clientLogos, ...clientLogos, ...clientLogos, ...clientLogos].map((client, index) => (
-                    <span key={index} className="text-xl sm:text-2xl lg:text-3xl mx-6 lg:mx-8 text-white font-bold relative group cursor-pointer">
-                      {client}
-                      <span className="sparkle-emoji">✨</span>
-                    </span>
-                  ))}
-                </div>
+
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white mb-6 leading-snug">
+                $1B+ in client revenue and 100M+ users acquired across our partner portfolio.
+              </h2>
+
+              <div className="grid grid-cols-2 gap-3">
+                {heroMetrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4"
+                  >
+                    <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white tabular-nums">
+                      {metric.value}
+                    </div>
+                    <div className="mt-1 text-xs text-neutral-400">{metric.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-neutral-400">
+                <span>Full IP & source code ownership</span>
+                <Link
+                  to="/our-work"
+                  className="inline-flex items-center gap-1 text-white/80 hover:text-white transition-colors font-medium"
+                >
+                  <span>Case studies</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+
+      {/* Monochrome Trusted-By Bar */}
+      <div className="border-y border-white/10 bg-[#0a0a0a]/90 py-6">
+        <div className="container-custom">
+          <div className="flex flex-col lg:flex-row items-center gap-6">
+            <div className="shrink-0 text-[11px] font-mono uppercase tracking-[0.14em] text-neutral-500 text-center lg:text-left">
+              Trusted by category leaders
+            </div>
+            <div className="hidden lg:block h-4 w-px bg-white/10 shrink-0" />
+            <div className="overflow-hidden relative w-full [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              <div className="flex animate-marquee whitespace-nowrap items-center">
+                {[...clientLogos, ...clientLogos, ...clientLogos, ...clientLogos].map((client, index) => (
+                  <span
+                    key={index}
+                    className="mx-7 text-base sm:text-lg font-semibold tracking-tight text-white/45 hover:text-white transition-colors"
+                  >
+                    {client}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 

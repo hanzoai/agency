@@ -281,7 +281,7 @@ const SolutionsPage: React.FC = () => {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {selectedSolution.features.map((feature, index) => (
                   <div key={index} className="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <Check className="h-6 w-6 text-green-400 mb-4" />
+                    <Check className="h-5 w-5 text-white/75 mb-4" />
                     <p className="text-lg">{feature}</p>
                   </div>
                 ))}
@@ -296,8 +296,8 @@ const SolutionsPage: React.FC = () => {
               <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
                 {selectedSolution.benefits.map((benefit, index) => (
                   <div key={index} className="flex items-start">
-                    <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center mr-4 flex-shrink-0">
-                      <Check className="h-4 w-4 text-blue-400" />
+                    <div className="w-8 h-8 rounded-lg border border-white/15 bg-white/[0.05] flex items-center justify-center mr-4 flex-shrink-0">
+                      <Check className="h-4 w-4 text-white/80" />
                     </div>
                     <p className="text-lg">{benefit}</p>
                   </div>
@@ -366,7 +366,7 @@ const SolutionsPage: React.FC = () => {
                         <div className="text-4xl mb-4">{solution.icon}</div>
                         <h3 className="text-2xl font-bold mb-2">{solution.title}</h3>
                         <p className="text-white/70 mb-4">{solution.description}</p>
-                        <span className="inline-flex items-center text-blue-400 group-hover:text-blue-300">
+                        <span className="inline-flex items-center text-sm font-medium text-white/80 group-hover:text-white transition-colors">
                           Learn more
                           <ArrowUpRight size={16} className="ml-1" />
                         </span>

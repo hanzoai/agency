@@ -1,14 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import GradientBackground from './GradientBackground';
 
 interface StatItemProps {
   value: number;
   label: string;
   symbol?: string;
+  prefix?: string;
   duration?: number;
 }
 
-const StatItem: React.FC<StatItemProps> = ({ value, label, symbol = '', duration = 2000 }) => {
+const StatItem: React.FC<StatItemProps> = ({
+  value,
+  label,
+  symbol = '',
+  prefix = '',
+  duration = 1400,
+}) => {
   const [count, setCount] = useState(0);
   const [isInView, setIsInView] = useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
@@ -23,64 +29,49 @@ const StatItem: React.FC<StatItemProps> = ({ value, label, symbol = '', duration
       { threshold: 0.1 }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+    const node = ref.current;
+    if (node) observer.observe(node);
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
+      if (node) observer.unobserve(node);
     };
   }, []);
 
   useEffect(() => {
     if (!isInView) return;
 
-    let start = 0;
-    const end = value;
-    const incrementTime = duration / end;
-    let timer: NodeJS.Timeout;
+    let frame = 0;
+    const steps = 28;
+    const stepMs = Math.max(16, Math.round(duration / steps));
+    const timer = setInterval(() => {
+      frame += 1;
+      const next = Math.min(value, Math.round((value * frame) / steps));
+      setCount(next);
+      if (frame >= steps) clearInterval(timer);
+    }, stepMs);
 
-    const updateCount = () => {
-      start += 1;
-      setCount(start);
-      
-      if (start < end) {
-        timer = setTimeout(updateCount, incrementTime);
-      }
-    };
-
-    updateCount();
-
-    return () => {
-      clearTimeout(timer);
-    };
+    return () => clearInterval(timer);
   }, [value, duration, isInView]);
 
   return (
-    <div ref={ref} className="text-left md:text-center p-6">
-      <div className="text-4xl md:text-5xl font-bold mb-2">
-        {count}{symbol}
+    <div ref={ref} className="py-8 px-6 text-left md:text-center">
+      <div className="text-4xl md:text-5xl font-bold tracking-tight text-white tabular-nums mb-2">
+        {prefix}{count}{symbol}
       </div>
-      <div className="text-foreground/70">{label}</div>
+      <div className="text-sm text-neutral-400">{label}</div>
     </div>
   );
 };
 
 const StatsSection = () => {
   return (
-    <section className="py-20 relative overflow-hidden">
-      <GradientBackground variant="accent" intensity="subtle" className="absolute inset-0 z-0" />
-      
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-30"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-30"></div>
-      
-      <div className="container-custom relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-4 max-w-3xl mx-auto">
-          <StatItem value={12} label="Years of AI experience" symbol="+" />
+    <section className="bg-[#0a0a0a] border-b border-white/10">
+      <div className="container-custom">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+          <StatItem value={12} label="Years of AI engineering" symbol="+" />
           <StatItem value={100} label="Venture-funded startups" symbol="+" />
+          <StatItem value={1} prefix="$" label="Client revenue generated" symbol="B+" />
+          <StatItem value={100} label="Client IP & code ownership" symbol="%" />
         </div>
       </div>
     </section>

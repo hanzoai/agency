@@ -1,4 +1,3 @@
-
 @import '@hanzo/design/tokens/fonts.css';
 @import './components/SimpleDropdown.css';
 
@@ -7,19 +6,16 @@
   z-index: 50 !important;
 }
 
-/* Ensure NavigationMenuContent is visible */
 [data-state="open"] {
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
 }
 
-/* Fix for NavigationMenu dropdowns */
 nav[role="navigation"] [data-radix-collection-item] {
   position: relative;
 }
 
-/* Ensure dropdown content is visible on hover */
 button[data-state="open"] + div,
 button:hover + div {
   opacity: 1 !important;
@@ -32,48 +28,47 @@ button:hover + div {
 
 @layer base {
   :root {
-    /* Professional dark theme with no green */
-    --background: 220 13% 9%; /* #111216 - dark background */
-    --foreground: 0 0% 100%; /* Pure white text */
+    color-scheme: dark;
 
-    --card: 220 10% 12%; /* #16171B - slightly lighter than background */
-    --card-foreground: 0 0% 100%;
+    /* Canonical hanzo.ai monochrome tokens (@hanzo/design) */
+    --background: 0 0% 4%;           /* #0a0a0a */
+    --foreground: 0 0% 98%;          /* #fafafa */
 
-    --popover: 220 10% 12%;
-    --popover-foreground: 0 0% 100%;
+    --card: 0 0% 6%;                 /* #0f0f0f */
+    --card-foreground: 0 0% 98%;
 
-    --primary: 0 0% 100%; /* White */
-    --primary-foreground: 220 13% 9%; /* Dark background */
+    --popover: 0 0% 6%;              /* #0f0f0f */
+    --popover-foreground: 0 0% 98%;
 
-    --secondary: 220 10% 15%;
-    --secondary-foreground: 0 0% 100%;
+    --primary: 0 0% 98%;             /* #fafafa */
+    --primary-foreground: 0 0% 4%;   /* #0a0a0a */
 
-    --muted: 220 10% 16%;
-    --muted-foreground: 0 0% 65%;
+    --secondary: 0 0% 15%;           /* #262626 */
+    --secondary-foreground: 0 0% 98%;
 
-    --accent: 220 10% 16%;
-    --accent-foreground: 0 0% 100%;
+    --muted: 0 0% 9%;                /* #171717 */
+    --muted-foreground: 0 0% 64%;    /* #a3a3a3 */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
+    --accent: 0 0% 15%;              /* #262626 */
+    --accent-foreground: 0 0% 98%;
 
-    --border: 220 13% 15%;
-    --input: 220 13% 15%;
-    --ring: 220 13% 25%;
+    --destructive: 0 72% 51%;        /* #dc2626 */
+    --destructive-foreground: 0 0% 98%;
 
-    --radius: 0.375rem;
+    --border: 0 0% 15%;              /* #262626 */
+    --input: 0 0% 15%;
+    --ring: 0 0% 40%;
 
-  /* Shell geometry — the same primitives hanzo.ai's chrome is built on, so the
-     two surfaces share a rhythm instead of each inventing one. Geometry only:
-     the colour tokens above stay shadcn's until the components move. */
-  --header: 60px;
-  --page-gutter: clamp(20px, 4vw, 72px);
-  --band: clamp(48px, 7vw, 88px);
-  --chrome: rgb(9 9 11 / 0.72);
-  --chrome-blur: blur(20px) saturate(1.8);
-  --pane-edge: rgb(255 255 255 / 0.07);
-  --pane-round: 14px;
+    --radius: 0.5rem;
 
+    /* Shell geometry shared with hanzo.ai */
+    --header: 60px;
+    --page-gutter: clamp(20px, 4vw, 72px);
+    --band: clamp(56px, 7vw, 96px);
+    --chrome: rgb(10 10 10 / 0.8);
+    --chrome-blur: blur(20px) saturate(1.6);
+    --pane-edge: rgb(255 255 255 / 0.08);
+    --pane-round: 12px;
   }
 
   * {
@@ -81,365 +76,185 @@ button:hover + div {
   }
 
   html {
+    background-color: #0a0a0a;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-[#0a0a0a] text-[#fafafa] font-sans antialiased selection:bg-white/20 selection:text-white;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans font-semibold tracking-tight;
+    @apply font-sans font-semibold tracking-tight text-[#fafafa];
   }
 
-  .reveal {
-    @apply opacity-0;
-  }
-
-  .reveal.active {
-    @apply animate-fade-in;
-  }
-
-  .reveal-slide-up {
-    @apply opacity-0;
-  }
-
-  .reveal-slide-up.active {
-    @apply animate-slide-up;
-  }
-
+  .reveal,
+  .reveal-slide-up,
   .reveal-slide-right {
-    @apply opacity-0;
-  }
-
-  .reveal-slide-right.active {
-    @apply animate-slide-in-right;
+    @apply opacity-100;
   }
 }
 
 @layer components {
+  /* Canonical hanzo.ai chrome gradient headline (DESIGN.md §3.3) */
+  .chrome-text {
+    @apply bg-gradient-to-b from-white via-white/90 to-white/60 bg-clip-text text-transparent;
+  }
+
+  /* hanzo.ai eyebrow label (DESIGN.md §3.2) */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-mono font-medium uppercase tracking-[0.14em] text-neutral-400;
+  }
+
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-xs font-mono text-white/75 backdrop-blur-md;
+  }
+
+  /* hanzo.ai primary & secondary buttons (DESIGN.md §4.2) */
   .btn-primary {
-    @apply bg-primary/90 hover:bg-primary text-primary-foreground font-medium py-2 px-4 rounded-full transition-colors inline-flex items-center justify-center;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-medium text-[#0a0a0a] transition-colors hover:bg-white/90 cursor-pointer;
   }
 
   .btn-secondary {
-    @apply bg-secondary hover:bg-secondary/80 text-secondary-foreground font-medium py-2 px-4 rounded-full transition-colors inline-flex items-center justify-center;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.08] cursor-pointer;
   }
 
   .btn-outline {
-    @apply bg-transparent hover:bg-accent/10 text-foreground border border-border font-medium py-2 px-4 rounded-full transition-colors inline-flex items-center justify-center;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-transparent px-5 py-2.5 text-sm font-medium text-white/90 transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white cursor-pointer;
+  }
+
+  .lets-talk-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-medium text-[#0a0a0a] transition-colors hover:bg-white/90 cursor-pointer;
+  }
+
+  .lets-talk-btn.dark {
+    @apply border border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/[0.08];
+  }
+
+  .linear-btn {
+    position: relative;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-white/25 hover:bg-white/[0.08];
+  }
+
+  /* Standard hanzo.ai card surface (DESIGN.md §4.1) */
+  .hanzo-card {
+    @apply rounded-xl border border-white/10 bg-neutral-900/50 transition-colors hover:border-white/20;
+  }
+
+  .hanzo-card-emphasis {
+    @apply rounded-xl border border-white/20 bg-neutral-900/80 transition-colors hover:border-white/30;
   }
 
   .container-custom {
-    @apply container mx-auto px-4 md:px-8 max-w-7xl;
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Mobile-first container that keeps content centered */
   @media (max-width: 640px) {
-    .container-custom {
-      @apply px-4 max-w-full;
-    }
-    
-    /* Ensure all sections have proper padding on mobile */
     section {
       @apply overflow-x-hidden;
     }
-    
-    /* Prevent horizontal scroll on mobile */
+
     body {
       @apply overflow-x-hidden;
     }
-    
-    /* Center all text content on mobile */
+
     .mobile-center {
       @apply text-center;
-    }
-    
-    /* Ensure cards and content blocks are properly padded */
-    .card, .service-card, .testimonial-card {
-      @apply mx-auto max-w-sm;
     }
   }
 
   .section-padding {
-    @apply py-16 md:py-24;
+    @apply py-20 lg:py-28;
   }
 
   .testimonial-card {
-    @apply bg-card p-4 md:p-5 rounded-md border border-border/40;
+    @apply rounded-xl border border-white/10 bg-neutral-900/50 p-6;
   }
 
   .service-card {
-    @apply bg-card p-4 md:p-5 rounded-md border border-border/40 hover:border-border/60 transition-colors duration-200;
+    @apply rounded-xl border border-white/10 bg-neutral-900/50 p-6 transition-colors duration-200 hover:border-white/20;
   }
 
   .faq-item {
-    @apply border-b border-border py-6;
+    @apply border-b border-white/10 py-6;
   }
 
   .geometric-circle {
     @apply rounded-full aspect-square;
   }
-  
-  .lets-talk-btn {
-    @apply bg-primary/90 hover:bg-primary text-primary-foreground rounded-full py-2 px-4 inline-flex items-center font-medium;
+
+  .hover-card {
+    @apply border border-white/10 transition-colors hover:border-white/20;
   }
 
-  .lets-talk-btn.dark {
-    @apply text-foreground bg-secondary hover:bg-secondary/80 border border-border/50;
-  }
-  
-  .linear-btn {
-    position: relative;
-    @apply bg-secondary hover:bg-secondary/80 text-foreground border border-border/40 rounded-full transition-colors;
-  }
-  
-  @keyframes rainbow-shift {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-  
-  /* Shine animations */
-  @keyframes shine-effect {
-    0% {
-      opacity: 0;
-      transform: translateX(-100%) translateY(-100%) rotate(30deg);
-    }
-    15% {
-      opacity: 0.3;
-    }
-    30% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 0;
-      transform: translateX(100%) translateY(100%) rotate(30deg);
-    }
-  }
-  
-  /* Border gradient animation */
-  @keyframes border-rotate {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-  
-  /* Subtle card hover effect */
-  .hover-card {
-    @apply transition-colors border border-border/40 hover:border-border/60;
-  }
-  
-  /* Linear-inspired subtle hover */
   .linear-hover {
-    @apply transition-colors hover:bg-accent/5;
+    @apply transition-colors hover:bg-white/[0.04];
   }
-  
-  /* Hover transitions */
+
   .hover-transition {
     @apply transition-all duration-200;
   }
-  
+
   .hover-grow {
     @apply hover-transition hover:scale-[1.01] active:scale-[0.99];
   }
-  
+
   .hover-lift {
     @apply hover-transition hover:translate-y-[-1px];
   }
-  
+
   .hover-highlight {
     @apply hover-transition hover:brightness-110;
   }
-  
-  /* Dark theme for case studies */
+
   body.dark {
-    @apply bg-black text-white;
+    @apply bg-[#0a0a0a] text-[#fafafa];
   }
-  
-  /* Video player styles */
+
   .video-container iframe {
     transition: opacity 0.3s ease;
   }
-  
+
   .video-container:hover iframe {
     opacity: 1;
   }
-  
-  /* Mobile navigation improvements */
+
   .mobile-nav-details[open] summary svg {
     @apply rotate-180;
   }
-  
+
   .mobile-nav-details summary {
     @apply transition-all duration-200 ease-in-out;
   }
-  
+
   .mobile-nav-details[open] summary {
-    @apply mb-3 font-bold;
+    @apply mb-3 font-semibold;
   }
-  
+
   .mobile-nav-details > div {
-    @apply pl-3 border-l border-border/30 ml-2;
+    @apply pl-3 border-l border-white/10 ml-2;
   }
-  
-  /* Improve animation for mobile menu */
-  @keyframes slide-in {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
+
+  .mobile-menu-transition {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease-out;
   }
-  
-  .mobile-nav-details[open] > div {
-    animation: slide-in 0.3s ease-out;
-  }
-  
-  /* Rainbow gradient animation for specific buttons */
-    @keyframes rainbow-gradient-button {
-      0% {
-        background-position: 0% 50%;
-      }
-      100% {
-        background-position: 200% 50%;
-      }
-    }
+}
 
-    /* Rainbow hover effect for Schedule Consultation and Sign Up buttons */
-    .rainbow-hover-btn {
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
+.mobile-menu-dropdown {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease-out, opacity 0.2s ease-out;
+  opacity: 0;
+}
 
-    .rainbow-hover-btn::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(90deg, 
-        #ff0000 0%, 
-        #ff7f00 14.28%, 
-        #ffff00 28.57%, 
-        #00ff00 42.86%, 
-        #0000ff 57.14%, 
-        #4b0082 71.43%, 
-        #9400d3 85.71%, 
-        #ff0000 100%
-      );
-      background-size: 200% 100%;
-      opacity: 0;
-      z-index: 1;
-      transition: opacity 0.3s ease;
-      border-radius: inherit;
-      pointer-events: none;
-    }
+.mobile-menu-dropdown.open {
+  max-height: 500px;
+  opacity: 1;
+}
 
-    .rainbow-hover-btn:hover::before {
-      opacity: 1;
-      animation: rainbow-gradient-button 3s linear infinite;
-    }
-
-    /* Ensure text and icons stay on top with proper contrast */
-    .rainbow-hover-btn > span,
-    .rainbow-hover-btn > svg,
-    .rainbow-hover-btn > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Maintain text readability on rainbow background */
-    .rainbow-hover-btn:hover {
-      color: white !important;
-      text-shadow: 0 0 4px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.3);
-    }
-
-    .rainbow-hover-btn:hover svg {
-      filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
-    }
-
-    /* Keep black text for specific buttons */
-    .rainbow-hover-btn.keep-black:hover {
-      color: black !important;
-      text-shadow: none;
-    }
-    
-    .rainbow-hover-btn.keep-black:hover svg {
-      color: black !important;
-      filter: none;
-    }
-
-  /* The client-logo marquee lives in Hero.css, next to the markup that uses
-     it. A second copy here used to win the cascade and travel -100%, which
-     runs the whole 4x-repeated strip off screen and leaves the row blank
-     until the cycle restarts. One home, one distance. */
-
-  /* Mobile menu link focus styles for accessibility */
-  .mobile-nav-details a:focus-visible {
-    @apply outline-none ring-2 ring-white/30 rounded px-1;
-  }
-  
-  /* Improve mobile menu scroll experience */
-  @media (max-width: 767px) {
-    body.menu-open {
-      @apply overflow-hidden;
-    }
-  }
-  
-  /* Global mobile centering and layout improvements */
-  @media (max-width: 768px) {
-    /* Center all text content on mobile by default */
-    .text-center-mobile {
-      @apply text-center;
-    }
-    
-    /* Override text alignment for specific desktop-aligned sections */
-    .lg\:text-left {
-      @apply text-center;
-    }
-    
-    /* Ensure buttons stack and center on mobile */
-    .flex-col-mobile {
-      @apply flex-col;
-    }
-    
-    /* Add consistent mobile padding */
-    .px-mobile {
-      @apply px-4;
-    }
-    
-    /* Prevent horizontal overflow on all elements */
-    * {
-      max-width: 100vw;
-    }
-    
-    /* Ensure sections don't overflow */
-    section {
-      @apply overflow-x-hidden;
-    }
-    
-    /* Center button groups */
-    .justify-center-mobile {
-      @apply justify-center;
-    }
-    
-    /* Make sure images don't break layout */
-    img {
-      @apply max-w-full h-auto;
-    }
-  }
+/* Monochrome button hover helper (replaces legacy rainbow gradient) */
+.rainbow-hover-btn {
+  @apply transition-colors;
 }

@@ -39,7 +39,7 @@ const ServicesPage: React.FC = () => {
           <div className="text-center">
             <h1 className="text-4xl font-bold mb-4">Service Not Found</h1>
             <p className="text-gray-400 mb-8">The service "{serviceId}" could not be found.</p>
-            <Link to="/services" className="text-blue-400 hover:underline">
+            <Link to="/services" className="text-white/80 hover:text-white underline underline-offset-4">
               ← Back to Services
             </Link>
           </div>
@@ -50,37 +50,38 @@ const ServicesPage: React.FC = () => {
 
   // Otherwise render the main services overview page
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Navbar removed since it's now global */}
-
-      <main className="pt-24">
-        {/* Hero Section */}
-        <div className="pt-32 pb-20 border-b border-gray-800">
+    <div className="min-h-screen bg-[#0a0a0a] text-white">
+      <main className="pt-16">
+        <div className="pt-24 pb-20 border-b border-white/10">
           <div className="container-custom">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">Creative work, engineered.</h1>
-              <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
-                Market analysis, product, brand, and growth. The same practice behind Damon, Triller, and Bellabeat. The platform is <a href="https://hanzo.ai" className="underline">Hanzo AI</a>.
+            <div className="max-w-3xl mx-auto text-center">
+              <div className="eyebrow mb-4">SERVICES</div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 chrome-text">
+                Creative work, engineered.
+              </h1>
+              <p className="text-lg text-neutral-400 mb-10 max-w-2xl mx-auto">
+                Market analysis, product, brand, and growth. The same practice behind Damon, Triller, and Bellabeat. The platform is <a href="https://hanzo.ai" className="text-white underline underline-offset-4">Hanzo AI</a>.
               </p>
 
-              <a href={app.login} className="bg-white text-black px-8 py-4 rounded-full font-medium hover:bg-white/90 inline-flex items-center text-lg">
-                Try Hanzo <ArrowRight className="ml-2 h-5 w-5" />
+              <a href={app.login} className="btn-primary px-6 py-3">
+                <span>Try Hanzo</span>
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </div>
         </div>
 
         {/* Services Categories Tab */}
-        <div className="py-16 border-b border-gray-800 bg-black">
+        <div className="py-16 border-b border-white/10 bg-[#0a0a0a]">
           <div className="container-custom">
-            <div className="flex flex-wrap justify-center gap-4 mb-16">
+            <div className="flex flex-wrap justify-center gap-2 mb-14">
               {CATEGORIES.map((category) => (
                 <button
                   key={category.key}
-                  className={`px-6 py-3 rounded-full font-medium text-base transition-colors ${
+                  className={`px-5 py-2 rounded-md font-medium text-sm transition-colors ${
                     activeCategory === category.key
-                      ? 'bg-white text-black'
-                      : 'bg-gray-800 text-white hover:bg-gray-700'
+                      ? 'bg-white text-[#0a0a0a]'
+                      : 'border border-white/10 bg-white/[0.03] text-white/75 hover:text-white hover:bg-white/[0.07]'
                   }`}
                   onClick={() => setActiveCategory(category.key)}
                 >
@@ -89,14 +90,17 @@ const ServicesPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredServices.map((service) => (
-                <div key={service.id} className="bg-gray-900 rounded-lg p-8 border border-gray-800 hover:border-gray-700 transition-all">
-                  <div className="text-4xl mb-4">{service.icon}</div>
-                  <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-                  <p className="text-gray-400 mb-6">{service.description}</p>
-                  <Link to={`/services/${service.id}`} className="text-white hover:text-blue-400 inline-flex items-center">
-                    Learn more <ArrowRight className="ml-1 h-4 w-4" />
+                <div key={service.id} className="rounded-xl border border-white/10 bg-[#0f0f0f] p-7 hover:border-white/25 transition-colors flex flex-col justify-between">
+                  <div>
+                    <div className="text-2xl mb-4">{service.icon}</div>
+                    <h3 className="text-lg font-semibold text-white mb-2">{service.title}</h3>
+                    <p className="text-sm text-neutral-400 mb-6 leading-relaxed">{service.description}</p>
+                  </div>
+                  <Link to={`/services/${service.id}`} className="text-sm font-medium text-white/85 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                    <span>Learn more</span>
+                    <ArrowRight className="h-4 w-4 text-white/60" />
                   </Link>
                 </div>
               ))}
